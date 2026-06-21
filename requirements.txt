@@ -1,0 +1,35 @@
+# ============================================================
+#  AI-Powered Healthcare NLP Assistant — Dependencies
+# ============================================================
+
+# ── Core NLP ─────────────────────────────────────────────────
+nltk==3.9.1
+spacy==3.7.6
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1.tar.gz
+
+# ── Machine Learning ─────────────────────────────────────────
+scikit-learn==1.5.2
+numpy==1.26.4
+pandas==2.2.3
+joblib==1.4.2
+scipy==1.14.1
+scikit-fuzzy==0.5.0
+sentence-transformers==3.3.1
+
+# ── Optional BioBERT Semantic Matching ────────────────────────
+transformers==4.46.3
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.1+cpu
+
+# ── Local Web API ─────────────────────────────────────────────
+Flask==3.1.0
+openai==1.57.0
+
+# ── Environment & Config ─────────────────────────────────────
+python-dotenv==1.0.1
+
+# ── Visualisation ────────────────────────────────────────────
+matplotlib==3.9.2
+
+# ── Utilities ────────────────────────────────────────────────
+requests==2.32.3

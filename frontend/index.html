@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    const savedTheme = localStorage.getItem("healthcare-ui-theme") || "dark";
+    document.documentElement.dataset.theme = savedTheme;
+  </script>
+  <title>AI Healthcare NLP Assistant</title>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <aside class="sidebar" aria-label="App navigation">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">H+</div>
+      <div>
+        <h1>Healthcare NLP Assistant</h1>
+        <p>Disease prediction &bull; Similar cases &bull; HealthBot</p>
+      </div>
+    </div>
+    <nav class="nav-list">
+      <button class="nav-button active" type="button" data-view="predictor">
+        <span class="nav-index">1</span>
+        <span>Disease Predictor</span>
+      </button>
+      <button class="nav-button" type="button" data-view="search">
+        <span class="nav-index">2</span>
+        <span>Similarity Search</span>
+      </button>
+      <button class="nav-button" type="button" data-view="chat">
+        <span class="nav-index">3</span>
+        <span>HealthBot Chat</span>
+      </button>
+      <button class="nav-button" type="button" data-view="about">
+        <span class="nav-index">4</span>
+        <span>How It Works</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <div class="eyebrow">Local DDXPlus clinical NLP demo</div>
+        <h1 class="page-title">AI-Powered Healthcare NLP Assistant</h1>
+        <p class="page-description">Use symptoms in normal text. The backend checks safety rules, compares dense embeddings against local DDXPlus cases, and shows ranked conditions or similar dataset cases.</p>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">
+        <span class="theme-icon" id="themeIcon" aria-hidden="true">L</span>
+        <span id="themeLabel">Light</span>
+      </button>
+    </header>
+
+    <section class="view active" id="view-predictor">
+      <div class="tool-layout">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Disease Predictor</h2>
+              <p>Enter 4 to 5 symptoms. The backend uses dense MiniLM retrieval against local DDXPlus cases.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <label for="predictSymptoms">Symptoms</label>
+            <textarea id="predictSymptoms" placeholder="Example: I have fever, cough, headache, nausea and vomiting for 2 days"></textarea>
+            <div class="field-row">
+              <div>
+                <label for="predictAge">Age</label>
+                <input id="predictAge" type="number" min="1" max="120" placeholder="Optional" />
+              </div>
+              <div>
+                <label for="predictSex">Sex</label>
+                <select id="predictSex">
+                  <option value="U">Unknown</option>
+                  <option value="F">Female</option>
+                  <option value="M">Male</option>
+                </select>
+              </div>
+              <div>
+                <label for="predictTopK">Results</label>
+                <input id="predictTopK" type="number" min="1" max="10" value="5" />
+              </div>
+            </div>
+            <button class="primary-button" id="predictButton" type="button">Predict Disease</button>
+          </div>
+        </article>
+        <div class="output-stack" id="predictOutput">
+          <div class="empty">Prediction results will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-search">
+      <div class="tool-layout">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>Dataset Similarity Search</h2>
+              <p>Find nearest structured DDXPlus cases. This is dataset search, not RAG.</p>
+            </div>
+          </div>
+          <div class="card-body">
+            <label for="searchSymptoms">Search Query</label>
+            <textarea id="searchSymptoms" placeholder="Example: lower back pain and burning urination"></textarea>
+            <div class="field-row">
+              <div>
+                <label for="searchAge">Age</label>
+                <input id="searchAge" type="number" min="1" max="120" placeholder="Optional" />
+              </div>
+              <div>
+                <label for="searchSex">Sex</label>
+                <select id="searchSex">
+                  <option value="U">Unknown</option>
+                  <option value="F">Female</option>
+                  <option value="M">Male</option>
+                </select>
+              </div>
+              <div>
+                <label for="searchTopK">Results</label>
+                <input id="searchTopK" type="number" min="1" max="10" value="5" />
+              </div>
+            </div>
+            <button class="primary-button" id="searchButton" type="button">Search Similar Cases</button>
+          </div>
+        </article>
+        <div class="output-stack" id="searchOutput">
+          <div class="empty">Similar dataset cases will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-chat">
+      <div class="chat-layout">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2>HealthBot Chat</h2>
+              <p>Ask in a natural conversation. The bot keeps session context and asks follow-up questions.</p>
+            </div>
+          </div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-bubble bot">Hello. Describe your symptoms in one sentence, for example: I have burning urination for 2 days with lower back pain.</div>
+          </div>
+          <div class="chat-input-row">
+            <textarea id="chatInput" placeholder="Type your message..."></textarea>
+            <div class="chat-actions">
+              <button class="primary-button" id="chatSendButton" type="button">Send</button>
+              <button class="secondary-button" id="chatResetButton" type="button">Reset</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-about">
+      <article class="card">
+        <div class="card-header">
+          <div>
+            <h2>How To Use This UI</h2>
+            <p>The app has three working tools connected to the local Python backend.</p>
+          </div>
+        </div>
+        <div class="card-body help-grid">
+          <div class="help-card">
+            <h3>Disease Predictor</h3>
+            <p>Use this when you want closest local DDXPlus condition matches. Type symptoms, optionally add age/sex, then click Predict Disease.</p>
+          </div>
+          <div class="help-card">
+            <h3>Similarity Search</h3>
+            <p>Use this when you want similar DDXPlus dataset cases. It uses dense MiniLM cosine similarity over cached local case embeddings.</p>
+          </div>
+          <div class="help-card">
+            <h3>HealthBot Chat</h3>
+            <p>Use this for conversation. The bot can ask follow-up questions and remembers the current chat session.</p>
+          </div>
+          <div class="help-card">
+            <h3>Safety</h3>
+            <p>This is not medical diagnosis. Emergency or serious symptoms should be handled by qualified medical care.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

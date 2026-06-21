@@ -1,0 +1,263 @@
+{
+  "metadata": {
+    "name": "Curated medical knowledge supplement",
+    "version": "2026-06-21",
+    "purpose": "Small source-grounded symptom aliases, red-flag phrases, and dataset scope-gap rules used with the local DDXPlus demo. This file is not a replacement for a clinical dataset and does not add trainable disease classes.",
+    "sources": [
+      "https://www.cancer.gov/types/cervical/symptoms",
+      "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes",
+      "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack",
+      "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+    ]
+  },
+  "symptom_aliases": [
+    {
+      "canonical": "abnormal vaginal bleeding",
+      "aliases": [
+        "abnormal vaginal bleeding",
+        "bleeding after sex",
+        "postcoital bleeding",
+        "bleeding between periods",
+        "intermenstrual bleeding",
+        "bleeding after menopause",
+        "postmenopausal bleeding",
+        "heavy periods",
+        "longer periods",
+        "bloody vaginal discharge",
+        "watery vaginal discharge"
+      ],
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "canonical": "pelvic pain",
+      "aliases": [
+        "pelvic pain",
+        "pain during sex",
+        "pain with sex",
+        "painful sex",
+        "pain in lower abdomen",
+        "lower abdominal pain"
+      ],
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "canonical": "painful urination",
+      "aliases": [
+        "painful urination",
+        "burning urination",
+        "burning when urinating",
+        "burning while urinating",
+        "burning pee",
+        "burning while peeing",
+        "dysuria",
+        "pain when peeing",
+        "pain while urinating"
+      ],
+      "source_urls": [
+        "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes"
+      ]
+    },
+    {
+      "canonical": "frequent urination",
+      "aliases": [
+        "frequent urination",
+        "urinary frequency",
+        "urge to urinate",
+        "intense urge to urinate",
+        "frequent urge to pee",
+        "little urine to pass"
+      ],
+      "source_urls": [
+        "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes"
+      ]
+    },
+    {
+      "canonical": "back side or groin pain",
+      "aliases": [
+        "back pain",
+        "side pain",
+        "flank pain",
+        "groin pain",
+        "pain in back side or groin",
+        "kidney area pain",
+        "renal pain"
+      ],
+      "source_urls": [
+        "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes"
+      ]
+    },
+    {
+      "canonical": "chest discomfort",
+      "aliases": [
+        "chest discomfort",
+        "chest pressure",
+        "chest squeezing",
+        "chest fullness",
+        "chest tightness",
+        "pain in arm",
+        "jaw pain with chest discomfort",
+        "back pain with chest discomfort",
+        "cold sweat",
+        "unusual tiredness"
+      ],
+      "source_urls": [
+        "https://www.heart.org/en/health-topics/heart-attack/warning-signs-of-a-heart-attack"
+      ]
+    },
+    {
+      "canonical": "stroke warning signs",
+      "aliases": [
+        "face drooping",
+        "facial droop",
+        "one side weakness",
+        "arm weakness",
+        "leg weakness",
+        "slurred speech",
+        "sudden confusion",
+        "sudden trouble seeing",
+        "sudden trouble walking",
+        "sudden loss of balance",
+        "sudden severe headache"
+      ],
+      "source_urls": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ]
+    }
+  ],
+  "red_flag_patterns": [
+    {
+      "phrase": "bleeding after menopause",
+      "label": "postmenopausal bleeding",
+      "urgency": "urgent",
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "phrase": "postmenopausal bleeding",
+      "label": "postmenopausal bleeding",
+      "urgency": "urgent",
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "phrase": "abnormal vaginal bleeding",
+      "label": "abnormal vaginal bleeding",
+      "urgency": "urgent",
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "phrase": "fever and chills",
+      "label": "fever and chills with urinary symptoms",
+      "urgency": "urgent",
+      "source_urls": [
+        "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes"
+      ]
+    },
+    {
+      "phrase": "sudden trouble walking",
+      "label": "sudden trouble walking",
+      "urgency": "emergency",
+      "source_urls": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ]
+    },
+    {
+      "phrase": "sudden loss of balance",
+      "label": "sudden loss of balance",
+      "urgency": "emergency",
+      "source_urls": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ]
+    },
+    {
+      "phrase": "sudden trouble seeing",
+      "label": "sudden trouble seeing",
+      "urgency": "emergency",
+      "source_urls": [
+        "https://www.cdc.gov/stroke/signs-symptoms/index.html"
+      ]
+    }
+  ],
+  "scope_gap_rules": [
+    {
+      "id": "gynecologic_oncology_scope_gap",
+      "category": "gynecologic_oncology_scope_gap",
+      "required_any": [
+        "abnormal vaginal bleeding",
+        "vaginal bleeding",
+        "bleeding after sex",
+        "postcoital bleeding",
+        "bleeding between periods",
+        "postmenopausal bleeding",
+        "bleeding after menopause",
+        "bloody vaginal discharge",
+        "watery vaginal discharge"
+      ],
+      "supportive_any": [
+        "pelvic pain",
+        "pain during sex",
+        "pain with sex",
+        "back pain",
+        "leg pain",
+        "unexplained weight loss",
+        "weight loss",
+        "painful urination",
+        "blood in urine"
+      ],
+      "min_required": 1,
+      "min_supportive": 1,
+      "missing_conditions": [
+        "Cervical cancer",
+        "Endometrial cancer",
+        "Other gynecologic conditions"
+      ],
+      "message": "Your symptoms include abnormal vaginal bleeding/discharge with pelvic, back, leg, urinary, or weight-loss features. The local DDXPlus model does not include cervical cancer, endometrial cancer, or many gynecologic condition labels, so its nearest-neighbor disease ranking is not reliable for this pattern. Please arrange prompt in-person gynecology evaluation, especially for bleeding after sex, bleeding between periods, bleeding after menopause, or unexplained weight loss.",
+      "source_urls": [
+        "https://www.cancer.gov/types/cervical/symptoms"
+      ]
+    },
+    {
+      "id": "urinary_infection_scope_gap",
+      "category": "urinary_infection_scope_gap",
+      "required_any": [
+        "burning urination",
+        "painful urination",
+        "dysuria",
+        "frequent urination",
+        "urge to urinate",
+        "difficulty urinating",
+        "cannot urinate",
+        "urinary retention"
+      ],
+      "supportive_any": [
+        "fever",
+        "chills",
+        "nausea",
+        "vomiting",
+        "flank pain",
+        "side pain",
+        "groin pain",
+        "blood in urine"
+      ],
+      "min_required": 1,
+      "min_supportive": 1,
+      "missing_conditions": [
+        "Urinary tract infection",
+        "Bladder infection",
+        "Kidney infection"
+      ],
+      "message": "Your symptoms include urinary symptoms with fever, chills, nausea/vomiting, flank/side/groin pain, or blood in urine. The local DDXPlus model does not include UTI, bladder infection, or kidney infection labels, so its nearest-neighbor disease ranking is not reliable for this pattern. Please contact a qualified healthcare professional promptly, especially if there is fever, chills, vomiting, side/back/groin pain, blood in urine, pregnancy, or inability to urinate.",
+      "source_urls": [
+        "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes"
+      ]
+    }
+  ]
+}

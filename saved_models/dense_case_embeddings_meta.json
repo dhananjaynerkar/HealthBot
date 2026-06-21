@@ -1,0 +1,6 @@
+{
+  "model_name": "sentence-transformers/all-MiniLM-L6-v2",
+  "case_count": 19141,
+  "source_path": "C:\\Users\\15dha\\OneDrive\\Desktop\\healthcare_nlp_assistant\\saved_models\\search_cases.pkl",
+  "selection_strategy": "stratified_by_condition"
+}

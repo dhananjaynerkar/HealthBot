@@ -1,0 +1,69 @@
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+*.pyo
+
+# ── Virtual Environments ─────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# ── Secrets & Config ─────────────────────────────────────────
+.env
+.env.*
+!.env.example
+*.env.local
+*.env.production
+secrets.json
+config_local.py
+
+# ── Model Artefacts (large binaries) ─────────────────────────
+saved_models/*
+saved_models/*.pkl
+saved_models/*.bin
+saved_models/*.pt
+saved_models/*.h5
+!saved_models/search_cases.pkl
+!saved_models/dense_case_embeddings.npz
+!saved_models/dense_case_embeddings_meta.json
+!saved_models/model_metadata.json
+.hf_cache/
+
+# ── Data (raw CSVs — check policy before committing) ─────────
+data/*.csv
+data/*.json
+!data/release_evidences.json
+!data/release_conditions.json
+!data/evidence_bridge_eval.json
+!data/curated_medical_knowledge.json
+
+# ── Generated Audits / Reports / Backups ─────────────────────
+audits/
+reports/
+*.bak
+*.phase*.bak
+AGENT_PROMPT_ALL_PHASES.md
+
+# ── Logs ─────────────────────────────────────────────────────
+logs/
+*.log
+
+# ── IDE / Editor ─────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Jupyter ──────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb
+.codex
