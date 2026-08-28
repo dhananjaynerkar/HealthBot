@@ -1,5 +1,10 @@
 # AI-Powered Healthcare NLP Assistant
 
+## About
+
+A local educational healthcare NLP assistant for structured symptom matching, dense DDXPlus case retrieval, multilingual normalization, red-flag rules, slot filling, and optional local response formatting. It is not a medical diagnosis system and it is not a document RAG application.
+
+
 Last updated: 2026-06-21
 
 Local healthcare NLP demo for symptom-based condition matching, similar-case
