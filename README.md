@@ -4,6 +4,10 @@
 
 A local educational healthcare NLP assistant for structured symptom matching, dense DDXPlus case retrieval, multilingual normalization, red-flag rules, slot filling, and optional local response formatting. It is not a medical diagnosis system and it is not a document RAG application.
 
+> **Status:** Educational local NLP demo; not a diagnosis system and not a document-RAG application.  
+> **Stack:** Flask · sentence-transformers · dense retrieval · multilingual normalization  
+> **Proof:** Structured symptom matching, slot filling, red-flag rules, and local evaluation/audit artifacts.
+
 
 Last updated: 2026-06-21
 
